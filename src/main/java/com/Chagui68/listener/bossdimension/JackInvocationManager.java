@@ -2,6 +2,7 @@ package com.Chagui68.listener.bossdimension;
 
 import com.Chagui68.MultiverseCreatures;
 import com.Chagui68.items.components.ArchitectKernel;
+import com.Chagui68.ritual.BossDimensionManager;
 import com.Chagui68.ritual.JackInvocationStructure;
 import org.bukkit.ChatColor;
 import org.bukkit.Color;
@@ -68,6 +69,10 @@ public class JackInvocationManager implements Listener {
         if (block == null || !JackInvocationStructure.isValidCandle(block.getType())) return;
 
         World world = block.getWorld();
+        // The Multiverse Terminal only works in the Boss Dimension, like every other boss altar.
+        BossDimensionManager dim = plugin.getBossDimensionManager();
+        if (dim == null || dim.getBossWorld() == null || !world.equals(dim.getBossWorld())) return;
+
         if (plugin.getJackStarBoss() != null && plugin.getJackStarBoss().isBossActiveIn(world)) {
             return;
         }
