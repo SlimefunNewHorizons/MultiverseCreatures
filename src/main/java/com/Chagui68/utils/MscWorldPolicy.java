@@ -91,7 +91,8 @@ public final class MscWorldPolicy {
             Object api = Class.forName("com.palmergames.bukkit.towny.TownyAPI").getMethod("getInstance").invoke(null);
             Object res = api.getClass().getMethod("isTownyWorld", World.class).invoke(api, world);
             return Boolean.TRUE.equals(res);
-        } catch (Throwable ignored) {
+        } catch (Throwable error) {
+            MscLog.debug("Towny world lookup unavailable", error);
             return false;
         }
     }

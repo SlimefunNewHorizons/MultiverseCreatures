@@ -40,7 +40,8 @@ public final class ProtectionGuard {
             if (Bukkit.getPluginManager().getPlugin("Towny") == null) return false;
             Object api = Class.forName("com.palmergames.bukkit.towny.TownyAPI").getMethod("getInstance").invoke(null);
             return api.getClass().getMethod("getTownBlock", Location.class).invoke(api, location) != null;
-        } catch (Throwable ignored) {
+        } catch (Throwable error) {
+                MscLog.debug("Towny claim lookup unavailable", error);
             return false;
         }
     }
@@ -52,14 +53,16 @@ public final class ProtectionGuard {
             try {
                 Class<?> psRegion = Class.forName("dev.espi.protectionstones.PSRegion");
                 psFromLocation = psRegion.getMethod("fromLocation", Location.class);
-            } catch (Throwable ignored) {
+            } catch (Throwable error) {
+                MscLog.debug("ProtectionStones is not installed", error);
                 psFromLocation = null;
             }
         }
         if (psFromLocation != null) {
             try {
                 if (psFromLocation.invoke(null, location) != null) return true;
-            } catch (Throwable ignored) {
+            } catch (Throwable error) {
+                MscLog.debug("ProtectionStones region lookup failed", error);
                 // fall through to WorldGuard
             }
         }
@@ -75,7 +78,8 @@ public final class ProtectionGuard {
             Class<?> weLocation = Class.forName("com.sk89q.worldedit.util.Location");
             Object regions = query.getClass().getMethod("getApplicableRegions", weLocation).invoke(query, adapted);
             return ((Number) regions.getClass().getMethod("size").invoke(regions)).intValue() > 0;
-        } catch (Throwable ignored) {
+        } catch (Throwable error) {
+                MscLog.debug("WorldGuard region lookup failed", error);
             return false;
         }
     }
