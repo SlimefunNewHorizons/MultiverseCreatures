@@ -98,6 +98,9 @@ general:
   max-alive-per-world: 500
   # If true, natural-spawn mobs stay persistent when players move away
   natural-spawn-persistent: false
+  # If true, MSC does not convert natural/raid spawns and The Monster does not visit inside a
+  # ProtectionStones or WorldGuard region. Vanilla mobs are left to the region's own flags.
+  no-spawn-in-protections: true
   # Worlds where the plugin is allowed to operate. Empty list = every world.
   # The plugin's own worlds (boss_dimension, drakes_bosses) are always allowed.
   allowed-creature-worlds: []
