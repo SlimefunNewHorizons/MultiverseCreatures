@@ -124,6 +124,7 @@ public final class MonsterStalker {
                 || player.getGameMode() == GameMode.SPECTATOR) return false;
         World world = player.getWorld();
         if (!MscWorldPolicy.isAllowed(plugin, world)) return false;
+        if (com.Chagui68.utils.ProtectionGuard.blocksSpawn(plugin, player.getLocation())) return false;
         Long last = lastVisit.get(player.getUniqueId());
         long cooldown = config.getLong("entities.monster.cooldown-seconds", 900) * 1000L;
         if (last != null && System.currentTimeMillis() - last < cooldown) return false;

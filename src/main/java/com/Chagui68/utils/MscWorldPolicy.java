@@ -47,6 +47,8 @@ public final class MscWorldPolicy {
      */
     public static boolean isAllowed(MultiverseCreatures plugin, World world) {
         if (plugin == null || world == null) return false;
+        // Towny worlds are player-built town worlds: MSC creatures never operate there.
+        if (isTownyWorld(world)) return false;
         List<String> allowed = plugin.getConfig().getStringList("general.allowed-creature-worlds");
         List<String> disallowed = plugin.getConfig().getStringList("general.disallowed-creature-worlds");
         return isAllowed(allowed, disallowed, world.getName());
@@ -79,6 +81,25 @@ public final class MscWorldPolicy {
         // Documented behaviour: an empty list means "no restriction".
         if (allowed.isEmpty()) return true;
         return allowed.contains(normalized);
+    }
+
+    /** True for the Towny modality worlds: by name (towny_world, its Nether/End, towny_dev) or when Towny manages the world. */
+    public static boolean isTownyWorld(World world) {
+        if (world == null) return false;
+        if (isTownyWorldName(world.getName())) return true;
+        try {
+            Object api = Class.forName("com.palmergames.bukkit.towny.TownyAPI").getMethod("getInstance").invoke(null);
+            Object res = api.getClass().getMethod("isTownyWorld", World.class).invoke(api, world);
+            return Boolean.TRUE.equals(res);
+        } catch (Throwable error) {
+            MscLog.debug("Towny world lookup unavailable", error);
+            return false;
+        }
+    }
+
+    /** Pure name rule behind {@link #isTownyWorld(World)}. */
+    static boolean isTownyWorldName(String worldName) {
+        return worldName != null && normalize(worldName).startsWith("towny");
     }
 
     /** Effective allowlist for diagnostics and command output, including the plugin's own worlds. */

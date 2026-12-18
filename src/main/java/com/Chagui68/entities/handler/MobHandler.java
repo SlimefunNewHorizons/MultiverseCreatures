@@ -157,6 +157,7 @@ public class MobHandler implements Listener {
     @EventHandler
     public void onCreatureSpawn(CreatureSpawnEvent event) {
         if (!MscWorldPolicy.isAllowed(plugin, event.getLocation().getWorld())) return;
+        if (com.Chagui68.utils.ProtectionGuard.blocksSpawn(plugin, event.getLocation())) return;
 
         // Bloquear terminantemente generadores de mobs (spawners y trial spawners)
         if (event.getSpawnReason() == CreatureSpawnEvent.SpawnReason.SPAWNER
@@ -322,6 +323,7 @@ public class MobHandler implements Listener {
     @EventHandler(priority = EventPriority.HIGH)
     public void onRaidSpawn(CreatureSpawnEvent event) {
         if (!MscWorldPolicy.isAllowed(plugin, event.getLocation().getWorld())) return;
+        if (com.Chagui68.utils.ProtectionGuard.blocksSpawn(plugin, event.getLocation())) return;
 
         if (debug) {
             EntityType type = event.getEntityType();
