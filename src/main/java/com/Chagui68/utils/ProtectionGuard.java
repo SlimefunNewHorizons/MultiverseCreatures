@@ -10,7 +10,7 @@ import java.util.function.BooleanSupplier;
 /**
  * Keeps autonomous MSC spawns out of player claims.
  *
- * <p>A location counts as protected when ProtectionStones has a region there or WorldGuard reports at
+ * <p>A location counts as protected when ProtectionStones has a region there, Towny has a claimed town block there, or WorldGuard reports at
  * least one applicable region (the implicit global region is not counted). Both plugins are optional
  * and reached by reflection, so MSC still loads without them; if neither is present nothing is
  * protected. Controlled by {@code general.no-spawn-in-protections} (default true).</p>
@@ -34,6 +34,17 @@ public final class ProtectionGuard {
         return ruleEnabled && protectedAtLocation.getAsBoolean();
     }
 
+    /** True when Towny has a claimed town block at the location (Towny claims are not WorldGuard regions). */
+    static boolean isTownyClaim(Location location) {
+        try {
+            if (Bukkit.getPluginManager().getPlugin("Towny") == null) return false;
+            Object api = Class.forName("com.palmergames.bukkit.towny.TownyAPI").getMethod("getInstance").invoke(null);
+            return api.getClass().getMethod("getTownBlock", Location.class).invoke(api, location) != null;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
     public static boolean isProtected(Location location) {
         if (location == null || location.getWorld() == null) return false;
         if (!psLookupDone) {
@@ -52,6 +63,7 @@ public final class ProtectionGuard {
                 // fall through to WorldGuard
             }
         }
+        if (isTownyClaim(location)) return true;
         try {
             if (Bukkit.getPluginManager().getPlugin("WorldGuard") == null) return false;
             Object worldGuard = Class.forName("com.sk89q.worldguard.WorldGuard").getMethod("getInstance").invoke(null);

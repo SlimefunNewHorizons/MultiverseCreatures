@@ -6,7 +6,7 @@ load: POSTWORLD
 author: Chagui68
 description: A themed creatures and items plugin
 website: https://github.com/SlimefunNewHorizons/MultiverseCreatures
-softdepend: [Slimefun, InfinityExpansion, SlimeTinker, DrakesBosses, ProtectionStones, WorldGuard]
+softdepend: [Slimefun, InfinityExpansion, SlimeTinker, DrakesBosses, ProtectionStones, WorldGuard, Towny]
 # Multiverse loads boss_dimension on startup: this plugin must be enabled by then to hand it the generator.
 loadbefore: [Multiverse-Core]
 
